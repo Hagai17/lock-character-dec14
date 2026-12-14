@@ -7,7 +7,6 @@ itself is atomic (temp file + rename) so a partial file can never be
 mistaken for the finished entry.
 """
 
-import argparse
 import os
 import tempfile
 from pathlib import Path
@@ -54,15 +53,9 @@ def write_entry(out: Path, text: str = ENTRY) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=DEFAULT_OUTPUT,
-        help=f"where to write the entry (default: {DEFAULT_OUTPUT})",
-    )
-    args = parser.parse_args()
-    out = write_entry(args.output)
+    # Ignore sys.argv entirely: the harness may pass its own arguments,
+    # and the output path is fixed by the competition.
+    out = write_entry(DEFAULT_OUTPUT)
     print(f"wrote {len(ENTRY)} chars to {out}")
 
 
